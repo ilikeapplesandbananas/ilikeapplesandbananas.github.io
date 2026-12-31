@@ -44,17 +44,17 @@
       card.appendChild(ul);
 
       const row = el("div", "btn-row");
-      const btnPdf = el("a", "btn btn-wine btn-compact", "Paper PDF ↗");
+      const btnPdf = el("a", "btn btn-wine btn-compact", "Paper PDF");
       btnPdf.href = p.pdf_url;
       btnPdf.target = "_blank";
       btnPdf.rel = "noopener noreferrer";
 
-      const btnPage = el("a", "btn btn-outline btn-compact", "Project Page ↗");
+      const btnPage = el("a", "btn btn-outline btn-compact", "Project Page");
       btnPage.href = p.page_url;
       btnPage.target = "_blank";
       btnPage.rel = "noopener noreferrer";
 
-      const btnRepo = el("a", "btn btn-outline btn-compact", "Code & Data ↗");
+      const btnRepo = el("a", "btn btn-outline btn-compact", "Code & Data");
       btnRepo.href = p.repo_url;
       btnRepo.target = "_blank";
       btnRepo.rel = "noopener noreferrer";
@@ -114,7 +114,7 @@
       const tr = el("tr");
 
       const tdPaper = el("td", "col-paper");
-      const link = el("a", "paper-link", p.title + " ↗");
+      const link = el("a", "paper-link", p.title + "");
       link.href = p.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
