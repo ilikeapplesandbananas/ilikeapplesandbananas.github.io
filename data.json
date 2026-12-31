@@ -1,0 +1,732 @@
+{
+  "preprints": [
+    {
+      "title": "Beyond Pass@1: A Scaffold-Controlled Empirical Audit of Failure Modes, Structural Divergence, and Trajectory Economics in AI Software Engineering",
+      "date": "December 2026 | 4-month study (Aug to Dec 2026)",
+      "scope": "12 models x 500 SWE-bench Verified issues (6,000 trajectories)",
+      "summary": "Holds mini-SWE-agent v2.0.0 constant to separate localization failures from synthesis failures, measure structural bloat in test-passing patches, and evaluate model-calibrated early stopping.",
+      "page_url": "https://ilikeapplesandbananas.github.io/swe-agent-failure-audit/",
+      "pdf_url": "https://ilikeapplesandbananas.github.io/swe-agent-failure-audit/paper.pdf",
+      "repo_url": "https://github.com/ilikeapplesandbananas/swe-agent-failure-audit",
+      "highlights": [
+        "MiniMax 2.5 (75.8%, $36.64) matches Claude 4.6 Opus (75.6%, $275.76) at 7.5x lower spend.",
+        "15.52% (661) diverge structurally in scope, bloat, or test leakage (2.82% zero gold-file overlap); separately, 15.85% add excess defensive guards.",
+        "38.23% of spend funds failed trajectories running 1.11x to 1.48x longer than resolved fixes."
+      ]
+    },
+    {
+      "title": "Beyond AUROC: An Empirical Audit of Probability Calibration, Selective Prediction, and Post-Hoc Recalibration Under Covariate Shift in Tabular Machine Learning",
+      "date": "December 2026 | 3-month study (Sep to Dec 2026)",
+      "scope": "12 OpenML binary benchmarks (11 numeric Noise/Tail), 6 models, 4 calibrators (12,360 runs)",
+      "summary": "Runs a disjoint 55/10/7.5/7.5/20 audit across ID, Gaussian noise, MCAR missingness, and natural feature-tail shift to test whether post-hoc recalibration and split conformal guarantees hold.",
+      "page_url": "https://ilikeapplesandbananas.github.io/tabular-calibration-shift-audit/",
+      "pdf_url": "https://ilikeapplesandbananas.github.io/tabular-calibration-shift-audit/paper.pdf",
+      "repo_url": "https://github.com/ilikeapplesandbananas/tabular-calibration-shift-audit",
+      "highlights": [
+        "XGBoost leads ID (0.8957 AUROC, 0.0390 ECE); under shift, calibrator ECE gains erode (Miss 30%: p = 0.407; Tail OOD: p = 0.664) while NLL diverges.",
+        "Isotonic Regression saturates on 34.92% of Tail OOD predictions, pushing NLL from 0.4415 to 0.6677.",
+        "Disjoint split conformal 90% coverage drops from 91.40% (ID) to 78.11% (Noise 1.0); TabResNet leads natural Tail OOD (0.8880 AUROC)."
+      ]
+    },
+    {
+      "title": "When Retraining Hurts: Rolling-Window Concept Drift, Label-Delay Regimes, and Adaptation Economics in Production Machine Learning",
+      "date": "December 2026 | 6-month study (Jun to Dec 2026)",
+      "scope": "7 ordered OpenML streams + 1 stationary control (238,792 rows), 816 trajectories / 48,960 steps",
+      "summary": "Audits fixed-schedule expanding, sliding, and drift-triggered retraining across a causal 60-step replay with per-process CPU timing to quantify retraining regret, compute efficiency, and label-delay collapse.",
+      "page_url": "https://ilikeapplesandbananas.github.io/rolling-drift-retraining-audit/",
+      "pdf_url": "https://ilikeapplesandbananas.github.io/rolling-drift-retraining-audit/paper.pdf",
+      "repo_url": "https://github.com/ilikeapplesandbananas/rolling-drift-retraining-audit",
+      "highlights": [
+        "Expand-7d leads delay-zero NLL (0.4707 vs. Frozen 0.5465, 14.58% regret) at 4.62s mean (3.12s median) CPU update time; Drift-PH is 5.1x faster (0.90s mean, 0.5171 NLL).",
+        "Adaptive retraining hurts NLL relative to Frozen on 28.47% of delay-zero trajectories and 36.33% across all label-delay regimes.",
+        "Under 14-step label delay across 4 core models, Slide-7d degrades to 0.5803 NLL (65.62% regret) while Expand-7d stays below Frozen (0.5174)."
+      ]
+    }
+  ],
+  "reading_list": [
+    {
+      "key": "wang2025patchdiff",
+      "title": "Are \"Solved Issues\" in SWE-bench Really Solved Correctly? An Empirical Study",
+      "authors": "You Wang, Michael Pradel, Zhongxin Liu",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.15223",
+      "topic": "AI Software Engineering",
+      "note": "Audits test-passing SWE-bench patches for behavioral mismatch against human gold fixes.",
+      "url": "https://arxiv.org/abs/2503.15223",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "prathifkumar2025memory",
+      "title": "Does SWE-Bench-Verified Test Agent Ability or Model Memory?",
+      "authors": "Thanosan Prathifkumar, Noble Saji Mathews, Meiyappan Nagappan",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2512.10218",
+      "topic": "AI Software Engineering",
+      "note": "Investigates how much SWE-bench Verified performance reflects memorization versus reasoning.",
+      "url": "https://arxiv.org/abs/2512.10218",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "wang2025openhands",
+      "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+      "authors": "Xingyao Wang, Boxuan Li, Yufan Song, Frank F. Xu, Xiangru Tang et al.",
+      "year": 2025,
+      "venue": "Proceedings of the International Conference on Learning Representations (ICLR)",
+      "topic": "AI Software Engineering",
+      "note": "Provides an open, sandboxed platform for evaluating generalist coding agents across software tasks.",
+      "url": "https://arxiv.org/abs/2407.16741",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "zhang2025swebenchlive",
+      "title": "SWE-bench Goes Live!",
+      "authors": "Linghao Zhang, Shilin He, Chaoyun Zhang, Yu Kang, Bowen Li et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.23419",
+      "topic": "AI Software Engineering",
+      "note": "Continuously updates repository benchmarks with fresh issues to mitigate training-data contamination.",
+      "url": "https://arxiv.org/abs/2505.23419",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "yu2025utboost",
+      "title": "UTBoost: Rigorous Evaluation of Coding Agents on SWE-Bench",
+      "authors": "Boxi Yu, Yuxuan Zhu, Pinjia He, Daniel Kang",
+      "year": 2025,
+      "venue": "Proceedings of the Annual Meeting of the Association for Computational Linguistics (ACL)",
+      "topic": "AI Software Engineering",
+      "note": "Augments SWE-bench test suites to expose false-positive resolutions missed by weak tests.",
+      "url": "https://arxiv.org/abs/2506.09289",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "lieret2025minisweagent",
+      "title": "mini-SWE-agent: A Minimalist Software Engineering Agent",
+      "authors": "Kilian Lieret, John Yang, SWE-agent Contributors",
+      "year": 2025,
+      "venue": "GitHub Repository",
+      "topic": "AI Software Engineering",
+      "note": "Minimalist bash-only scaffold held constant across all 12 frontier models in Beyond Pass@1.",
+      "url": "https://github.com/SWE-agent/mini-swe-agent",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "xia2024agentless",
+      "title": "Agentless: Demystifying LLM-Based Software Engineering Agents",
+      "authors": "Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, Lingming Zhang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2407.01489",
+      "topic": "AI Software Engineering",
+      "note": "Demonstrates that structured localization-repair pipelines can rival autonomous agents at lower cost.",
+      "url": "https://arxiv.org/abs/2407.01489",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "zhang2024autocoderover",
+      "title": "AutoCodeRover: Autonomous Program Improvement",
+      "authors": "Yuntong Zhang, Haifeng Ruan, Zhiyu Fan, Abhik Roychoudhury",
+      "year": 2024,
+      "venue": "Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)",
+      "topic": "AI Software Engineering",
+      "note": "Applies AST-aware code search and fault localization to autonomous GitHub program repair.",
+      "url": "https://arxiv.org/abs/2404.05427",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "chowdhury2024swebenchverified",
+      "title": "Introducing SWE-bench Verified",
+      "authors": "Neil Chowdhury, James Aung, Chan Jun Shern, Oliver Jaffe, Dane Sherburn et al.",
+      "year": 2024,
+      "venue": "OpenAI Technical Report",
+      "topic": "AI Software Engineering",
+      "note": "Establishes the human-validated 500-issue SWE-bench Verified subset used across our scaffold-controlled audit.",
+      "url": "https://openai.com/index/introducing-swe-bench-verified/",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "yang2024sweagent",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "authors": "John Yang, Carlos E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao et al.",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+      "topic": "AI Software Engineering",
+      "note": "Designs the agent-computer interface paradigm showing how shell tooling shapes issue resolution rates.",
+      "url": "https://arxiv.org/abs/2405.15793",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "jimenez2024swebench",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "authors": "Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei et al.",
+      "year": 2024,
+      "venue": "Proceedings of the International Conference on Learning Representations (ICLR)",
+      "topic": "AI Software Engineering",
+      "note": "Introduces SWE-bench for evaluating language models on real GitHub issues and unit-test harnesses.",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "angelopoulos2023conformal",
+      "title": "Conformal Prediction: A Gentle Introduction",
+      "authors": "Anastasios N. Angelopoulos, Stephen Bates",
+      "year": 2023,
+      "venue": "Foundations and Trends in Machine Learning",
+      "topic": "Conformal & Selective",
+      "note": "Practical tutorial formalizing split conformal prediction sets and finite-sample coverage guarantees.",
+      "url": "https://scholar.google.com/scholar?q=Conformal+Prediction%3A+A+Gentle+Introduction",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "grinsztajn2022tree",
+      "title": "Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?",
+      "authors": "Leo Grinsztajn, Edouard Oyallon, Gael Varoquaux",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+      "topic": "Tabular ML",
+      "note": "Explains why tree ensembles consistently remain strong baselines against deep models on tabular data.",
+      "url": "https://scholar.google.com/scholar?q=Why+Do+Tree-Based+Models+Still+Outperform+Deep+Learning+on+Typical+Tabular+Data%3F",
+      "cited_in": [
+        "Beyond AUROC",
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "gorishniy2021revisiting",
+      "title": "Revisiting Deep Learning Models for Tabular Data",
+      "authors": "Yury Gorishniy, Ivan Rubachev, Valentin Khrulkov, Artem Babenko",
+      "year": 2021,
+      "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+      "topic": "Tabular ML",
+      "note": "Introduces ResNet-like tabular architectures (TabResNet) as competitive neural baselines.",
+      "url": "https://scholar.google.com/scholar?q=Revisiting+Deep+Learning+Models+for+Tabular+Data",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "liu2020efficiency",
+      "title": "On the Efficiency of Test Suite Based Program Repair: A Systematic Assessment of 16 Automated Repair Systems for Java Programs",
+      "authors": "Kui Liu, Shangwen Wang, Anil Koyuncu, Kisub Kim, Tegawend\u00e9 F. Bissyand\u00e9 et al.",
+      "year": 2020,
+      "venue": "Proceedings of the ACM/IEEE 42nd International Conference on Software Engineering (ICSE)",
+      "topic": "AI Software Engineering",
+      "note": "Benchmarks repair efficiency and wasted candidate evaluations across 16 Java repair tools.",
+      "url": "https://scholar.google.com/scholar?q=On+the+Efficiency+of+Test+Suite+Based+Program+Repair%3A+A+Systematic+Assessment+of+16+Automated+Repair+Systems+for+Java+Programs",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "souza2020challenges",
+      "title": "Challenges in Benchmarking Stream Learning Algorithms with Real-World Data",
+      "authors": "Vinicius M. A. Souza, Denis M. dos Reis, Andre G. Maletzke, Gustavo E. A. P. A. Batista",
+      "year": 2020,
+      "venue": "Data Mining and Knowledge Discovery",
+      "topic": "Concept Drift & Streaming",
+      "note": "Highlights real-world streaming benchmark pitfalls including temporal ordering and non-stationary noise.",
+      "url": "https://doi.org/10.1007/s10618-020-00698-5",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "legoues2019apr",
+      "title": "Automated Program Repair",
+      "authors": "Claire Le Goues, Michael Pradel, Abhik Roychoudhury",
+      "year": 2019,
+      "venue": "Communications of the ACM",
+      "topic": "AI Software Engineering",
+      "note": "Surveys classic and modern automated program repair methods, validation challenges, and metrics.",
+      "url": "https://doi.org/10.1145/3318162",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "ovadia2019trust",
+      "title": "Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift",
+      "authors": "Yaniv Ovadia, Emily Fertig, Jie Ren, Zachary Nado, D. Sculley et al.",
+      "year": 2019,
+      "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+      "topic": "Calibration & Shift",
+      "note": "Demonstrates that post-hoc calibration improvements deteriorate sharply under dataset distribution shift.",
+      "url": "https://scholar.google.com/scholar?q=Can+You+Trust+Your+Model%27s+Uncertainty%3F+Evaluating+Predictive+Uncertainty+Under+Dataset+Shift",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "nixon2019measuring",
+      "title": "Measuring Calibration in Deep Learning",
+      "authors": "Jeremy Nixon, Michael W. Dusenberry, Linchuan Zhang, Ghassen Jerfel, Dustin Tran",
+      "year": 2019,
+      "venue": "CVPR Workshops",
+      "topic": "Calibration & Shift",
+      "note": "Critiques fixed-width ECE binning and motivates adaptive equal-mass calibration diagnostics.",
+      "url": "https://scholar.google.com/scholar?q=Measuring+Calibration+in+Deep+Learning",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "rabanser2019failing",
+      "title": "Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift",
+      "authors": "Stephan Rabanser, Stephan G\u00fcnnemann, Zachary C. Lipton",
+      "year": 2019,
+      "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+      "topic": "Concept Drift & Streaming",
+      "note": "Empirically compares unsupervised two-sample shift tests and shows limitations of raw feature alarms.",
+      "url": "https://scholar.google.com/scholar?q=Failing+Loudly%3A+An+Empirical+Study+of+Methods+for+Detecting+Dataset+Shift",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "lu2019learning",
+      "title": "Learning Under Concept Drift: A Review",
+      "authors": "Jie Lu, Anjin Liu, Fan Dong, Feng Gu, Jo\u00e3o Gama et al.",
+      "year": 2019,
+      "venue": "IEEE Transactions on Knowledge and Data Engineering",
+      "topic": "Concept Drift & Streaming",
+      "note": "Comprehensive review of drift detection algorithms, window management, and adaptation evaluation protocols.",
+      "url": "https://doi.org/10.1109/TKDE.2018.2876857",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "tibshirani2019conformal",
+      "title": "Conformal Prediction Under Covariate Shift",
+      "authors": "Ryan J. Tibshirani, Rina Foygel Barber, Emmanuel Candes, Aaditya Ramdas",
+      "year": 2019,
+      "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+      "topic": "Conformal & Selective",
+      "note": "Extends conformal prediction to covariate shift via likelihood-ratio weighted quantiles.",
+      "url": "https://scholar.google.com/scholar?q=Conformal+Prediction+Under+Covariate+Shift",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "lipton2018detecting",
+      "title": "Detecting and Correcting for Label Shift with Black Box Predictors",
+      "authors": "Zachary C. Lipton, Yu-Xiang Wang, Alexander Smola",
+      "year": 2018,
+      "venue": "Proceedings of the International Conference on Machine Learning (ICML)",
+      "topic": "Concept Drift & Streaming",
+      "note": "Develops black-box label-shift detection and correction using classifier confusion matrices.",
+      "url": "https://scholar.google.com/scholar?q=Detecting+and+Correcting+for+Label+Shift+with+Black+Box+Predictors",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "guo2017calibration",
+      "title": "On Calibration of Modern Neural Networks",
+      "authors": "Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger",
+      "year": 2017,
+      "venue": "Proceedings of the International Conference on Machine Learning (ICML)",
+      "topic": "Calibration & Shift",
+      "note": "Shows modern neural networks are often overconfident and introduces single-scalar Temperature Scaling.",
+      "url": "https://scholar.google.com/scholar?q=On+Calibration+of+Modern+Neural+Networks",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "gomes2017arf",
+      "title": "Adaptive Random Forests for Evolving Data Stream Classification",
+      "authors": "Heitor M. Gomes, Albert Bifet, Jesse Read, Jean Paul Barddal, Fabr\u00edcio Enembreck et al.",
+      "year": 2017,
+      "venue": "Machine Learning",
+      "topic": "Concept Drift & Streaming",
+      "note": "Proposes Adaptive Random Forests combining drift detectors with background tree replacement.",
+      "url": "https://doi.org/10.1007/s10994-017-5642-8",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "geifman2017selective",
+      "title": "Selective Classification for Deep Neural Networks",
+      "authors": "Yonatan Geifman, Ran El-Yaniv",
+      "year": 2017,
+      "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+      "topic": "Conformal & Selective",
+      "note": "Introduces selective classification risk-coverage curves for confidence-based abstention.",
+      "url": "https://scholar.google.com/scholar?q=Selective+Classification+for+Deep+Neural+Networks",
+      "cited_in": [
+        "Beyond AUROC",
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "chen2016xgboost",
+      "title": "XGBoost: A Scalable Tree Boosting System",
+      "authors": "Tianqi Chen, Carlos Guestrin",
+      "year": 2016,
+      "venue": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+      "topic": "Tabular ML",
+      "note": "Presents scalable regularized gradient tree boosting used across our tabular benchmark suite.",
+      "url": "https://scholar.google.com/scholar?q=XGBoost%3A+A+Scalable+Tree+Boosting+System",
+      "cited_in": [
+        "Beyond AUROC",
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "qi2015plausibility",
+      "title": "An Analysis of Patch Plausibility and Correctness for Generate-and-Validate Patch Generation Systems",
+      "authors": "Zichao Qi, Fan Long, Sidharth Acharya, Martin Rinard",
+      "year": 2015,
+      "venue": "Proceedings of the 2015 International Symposium on Software Testing and Analysis (ISSTA)",
+      "topic": "AI Software Engineering",
+      "note": "Distinguishes plausible test-passing patches from genuinely correct repairs in automated debugging.",
+      "url": "https://scholar.google.com/scholar?q=An+Analysis+of+Patch+Plausibility+and+Correctness+for+Generate-and-Validate+Patch+Generation+Systems",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "smith2015cure",
+      "title": "Is the Cure Worse than the Disease? Overfitting in Automated Program Repair",
+      "authors": "Edward K. Smith, Earl T. Barr, Claire Le Goues, Yuriy Brun",
+      "year": 2015,
+      "venue": "Proceedings of the 10th Joint Meeting on Foundations of Software Engineering (ESEC/FSE)",
+      "topic": "AI Software Engineering",
+      "note": "Foundational study showing how test-suite-guided program repair overfits weak specifications.",
+      "url": "https://scholar.google.com/scholar?q=Is+the+Cure+Worse+than+the+Disease%3F+Overfitting+in+Automated+Program+Repair",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "naeini2015obtaining",
+      "title": "Obtaining Well Calibrated Probabilities Using Bayesian Binning",
+      "authors": "Mahdi Pakdaman Naeini, Gregory Cooper, Milos Hauskrecht",
+      "year": 2015,
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "topic": "Calibration & Shift",
+      "note": "Formalizes Expected Calibration Error (ECE) alongside Bayesian binning into quantiles.",
+      "url": "https://scholar.google.com/scholar?q=Obtaining+Well+Calibrated+Probabilities+Using+Bayesian+Binning",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "moro2014bank",
+      "title": "A Data-Driven Approach to Predict the Success of Bank Telemarketing",
+      "authors": "S\u00e9rgio Moro, Paulo Cortez, Paulo Rita",
+      "year": 2014,
+      "venue": "Decision Support Systems",
+      "topic": "Concept Drift & Streaming",
+      "note": "Presents the chronological Portuguese bank telemarketing stream spanning shifting macroeconomic conditions.",
+      "url": "https://scholar.google.com/scholar?q=A+Data-Driven+Approach+to+Predict+the+Success+of+Bank+Telemarketing",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "gama2014survey",
+      "title": "A Survey on Concept Drift Adaptation",
+      "authors": "Jo\u00e3o Gama, Indr\u0117 \u017dliobait\u0117, Albert Bifet, Mykola Pechenizkiy, Abdelhamid Bouchachia",
+      "year": 2014,
+      "venue": "ACM Computing Surveys",
+      "topic": "Concept Drift & Streaming",
+      "note": "Canonical taxonomy of abrupt, gradual, incremental, and recurring concept drift adaptation strategies.",
+      "url": "https://doi.org/10.1145/2523813",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "vergara2012chemical",
+      "title": "Chemical Gas Sensor Drift Compensation Using Classifier Ensembles",
+      "authors": "Alexander Vergara, Shankar Vembu, Tuba Ayhan, Margaret A. Ryan, Margie L. Homer et al.",
+      "year": 2012,
+      "venue": "Sensors and Actuators B: Chemical",
+      "topic": "Concept Drift & Streaming",
+      "note": "Documents 36-month chemical gas sensor aging drift and ensemble compensation across sensor batches.",
+      "url": "https://scholar.google.com/scholar?q=Chemical+Gas+Sensor+Drift+Compensation+Using+Classifier+Ensembles",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "zliobaite2010learning",
+      "title": "Learning Under Concept Drift: An Overview",
+      "authors": "Indr\u0117 \u017dliobait\u0117",
+      "year": 2010,
+      "venue": "arXiv preprint arXiv:1010.4784",
+      "topic": "Concept Drift & Streaming",
+      "note": "Frames practical trade-offs between forgetting speed, sample variance, and delayed label arrival.",
+      "url": "https://arxiv.org/abs/1010.4784",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "quinonerocandela2009dataset",
+      "title": "Dataset Shift in Machine Learning",
+      "authors": "Joaquin Qui\u00f1onero-Candela, Masashi Sugiyama, Anton Schwaighofer, Neil D. Lawrence",
+      "year": 2009,
+      "venue": "MIT Press",
+      "topic": "Concept Drift & Streaming",
+      "note": "Foundational volume formalizing covariate shift, prior probability shift, and concept drift.",
+      "url": "https://scholar.google.com/scholar?q=Dataset+Shift+in+Machine+Learning",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "yeh2009credit",
+      "title": "The Comparisons of Data Mining Techniques for the Predictive Accuracy of Probability of Default of Credit Card Clients",
+      "authors": "I-Cheng Yeh, Che-hui Lien",
+      "year": 2009,
+      "venue": "Expert Systems with Applications",
+      "topic": "Concept Drift & Streaming",
+      "note": "Benchmarks probability-of-default prediction models on consumer credit card payment histories.",
+      "url": "https://scholar.google.com/scholar?q=The+Comparisons+of+Data+Mining+Techniques+for+the+Predictive+Accuracy+of+Probability+of+Default+of+Credit+Card+Clients",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "bifet2007adwin",
+      "title": "Learning from Time-Changing Data with Adaptive Windowing",
+      "authors": "Albert Bifet, Ricard Gavald\u00e0",
+      "year": 2007,
+      "venue": "Proceedings of the SIAM International Conference on Data Mining (SDM)",
+      "topic": "Concept Drift & Streaming",
+      "note": "Introduces ADWIN adaptive windowing for dynamically shrinking sliding windows after detected change.",
+      "url": "https://scholar.google.com/scholar?q=Learning+from+Time-Changing+Data+with+Adaptive+Windowing",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "geurts2006extremely",
+      "title": "Extremely Randomized Trees",
+      "authors": "Pierre Geurts, Damien Ernst, Louis Wehenkel",
+      "year": 2006,
+      "venue": "Machine Learning",
+      "topic": "Tabular ML",
+      "note": "Introduces Extra Trees with fully randomized split thresholds for variance reduction.",
+      "url": "https://scholar.google.com/scholar?q=Extremely+Randomized+Trees",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "niculescu2005predicting",
+      "title": "Predicting Good Probabilities with Supervised Learning",
+      "authors": "Alexandru Niculescu-Mizil, Rich Caruana",
+      "year": 2005,
+      "venue": "Proceedings of the 22nd International Conference on Machine Learning (ICML)",
+      "topic": "Calibration & Shift",
+      "note": "Compares Platt Scaling and Isotonic Regression across boosted trees, random forests, and neural nets.",
+      "url": "https://scholar.google.com/scholar?q=Predicting+Good+Probabilities+with+Supervised+Learning",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "vovk2005algorithmic",
+      "title": "Algorithmic Learning in a Random World",
+      "authors": "Vladimir Vovk, Alex Gammerman, Glenn Shafer",
+      "year": 2005,
+      "venue": "Springer",
+      "topic": "Conformal & Selective",
+      "note": "Foundational monograph establishing distribution-free conformal prediction validity under exchangeability.",
+      "url": "https://scholar.google.com/scholar?q=Algorithmic+Learning+in+a+Random+World",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "zadrozny2002transforming",
+      "title": "Transforming Classifier Scores into Accurate Multiclass Probability Estimates",
+      "authors": "Bianca Zadrozny, Charles Elkan",
+      "year": 2002,
+      "venue": "Proceedings of the Eighth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+      "topic": "Calibration & Shift",
+      "note": "Applies non-parametric Isotonic Regression to map raw classifier scores into probability estimates.",
+      "url": "https://scholar.google.com/scholar?q=Transforming+Classifier+Scores+into+Accurate+Multiclass+Probability+Estimates",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "breiman2001random",
+      "title": "Random Forests",
+      "authors": "Leo Breiman",
+      "year": 2001,
+      "venue": "Machine Learning",
+      "topic": "Tabular ML",
+      "note": "Defines bagged Random Forests using bootstrap sampling and randomized feature splits.",
+      "url": "https://scholar.google.com/scholar?q=Random+Forests",
+      "cited_in": [
+        "Beyond AUROC",
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "platt1999probabilistic",
+      "title": "Probabilistic Outputs for Support Vector Machines and Comparisons to Regularized Likelihood Methods",
+      "authors": "John C. Platt",
+      "year": 1999,
+      "venue": "Advances in Large Margin Classifiers",
+      "topic": "Calibration & Shift",
+      "note": "Fits a two-parameter logistic map over classifier logits to produce calibrated probabilities.",
+      "url": "https://scholar.google.com/scholar?q=Probabilistic+Outputs+for+Support+Vector+Machines+and+Comparisons+to+Regularized+Likelihood+Methods",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "harries1999elec2",
+      "title": "Splice-2 Comparative Evaluation: Electricity Pricing",
+      "authors": "Michael Harries",
+      "year": 1999,
+      "venue": "University of New South Wales",
+      "topic": "Concept Drift & Streaming",
+      "note": "Introduces the Australian NSW electricity pricing stream widely used to study market regime drift.",
+      "url": "https://scholar.google.com/scholar?q=Splice-2+Comparative+Evaluation%3A+Electricity+Pricing",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "benjamini1995fdr",
+      "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+      "authors": "Yoav Benjamini, Yosef Hochberg",
+      "year": 1995,
+      "venue": "Journal of the Royal Statistical Society: Series B (Methodological)",
+      "topic": "Statistics & Methodology",
+      "note": "Establishes Benjamini-Hochberg false discovery rate control for multiple hypothesis testing.",
+      "url": "https://scholar.google.com/scholar?q=Controlling+the+False+Discovery+Rate%3A+A+Practical+and+Powerful+Approach+to+Multiple+Testing",
+      "cited_in": [
+        "Beyond Pass@1",
+        "Beyond AUROC",
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "cliff1993dominance",
+      "title": "Dominance Statistics: Ordinal Analyses to Answer Ordinal Questions",
+      "authors": "Norman Cliff",
+      "year": 1993,
+      "venue": "Psychological Bulletin",
+      "topic": "Statistics & Methodology",
+      "note": "Defines non-parametric Cliff's delta effect size for skewed empirical distributions.",
+      "url": "https://scholar.google.com/scholar?q=Dominance+Statistics%3A+Ordinal+Analyses+to+Answer+Ordinal+Questions",
+      "cited_in": [
+        "Beyond Pass@1",
+        "Beyond AUROC",
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "mccabe1976complexity",
+      "title": "A Complexity Measure",
+      "authors": "Thomas J. McCabe",
+      "year": 1976,
+      "venue": "IEEE Transactions on Software Engineering",
+      "topic": "AI Software Engineering",
+      "note": "Defines cyclomatic complexity for measuring structural branching changes introduced by patches.",
+      "url": "https://scholar.google.com/scholar?q=A+Complexity+Measure",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "murphy1973new",
+      "title": "A New Vector Partition of the Probability Score",
+      "authors": "Allan H. Murphy",
+      "year": 1973,
+      "venue": "Journal of Applied Meteorology",
+      "topic": "Calibration & Shift",
+      "note": "Decomposes Brier score into reliability, resolution, and irreducible uncertainty terms.",
+      "url": "https://scholar.google.com/scholar?q=A+New+Vector+Partition+of+the+Probability+Score",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "cohen1960kappa",
+      "title": "A Coefficient of Agreement for Nominal Scales",
+      "authors": "Jacob Cohen",
+      "year": 1960,
+      "venue": "Educational and Psychological Measurement",
+      "topic": "Statistics & Methodology",
+      "note": "Measures chance-corrected pairwise agreement across models solving SWE-bench Verified issues.",
+      "url": "https://scholar.google.com/scholar?q=A+Coefficient+of+Agreement+for+Nominal+Scales",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    },
+    {
+      "key": "page1954cusum",
+      "title": "Continuous Inspection Schemes",
+      "authors": "Ewan S. Page",
+      "year": 1954,
+      "venue": "Biometrika",
+      "topic": "Concept Drift & Streaming",
+      "note": "Originates cumulative-sum sequential inspection underlying the Page-Hinkley residual drift alarm.",
+      "url": "https://scholar.google.com/scholar?q=Continuous+Inspection+Schemes",
+      "cited_in": [
+        "When Retraining Hurts"
+      ]
+    },
+    {
+      "key": "brier1950verification",
+      "title": "Verification of Forecasts Expressed in Terms of Probability",
+      "authors": "Glenn W. Brier",
+      "year": 1950,
+      "venue": "Monthly Weather Review",
+      "topic": "Calibration & Shift",
+      "note": "Defines the strictly proper Brier quadratic scoring rule for probabilistic binary forecasts.",
+      "url": "https://scholar.google.com/scholar?q=Verification+of+Forecasts+Expressed+in+Terms+of+Probability",
+      "cited_in": [
+        "Beyond AUROC"
+      ]
+    },
+    {
+      "key": "wilson1927probable",
+      "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+      "authors": "Edwin B. Wilson",
+      "year": 1927,
+      "venue": "Journal of the American Statistical Association",
+      "topic": "Statistics & Methodology",
+      "note": "Provides reliable binomial score confidence intervals for Pass@1 and proportion estimates.",
+      "url": "https://scholar.google.com/scholar?q=Probable+Inference%2C+the+Law+of+Succession%2C+and+Statistical+Inference",
+      "cited_in": [
+        "Beyond Pass@1"
+      ]
+    }
+  ]
+}
