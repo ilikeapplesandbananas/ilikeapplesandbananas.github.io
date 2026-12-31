@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self';">
+  <meta name="description" content="Research portfolio, authored preprints, and public reading list of Mbesa Lephoto (Thuto Lephoto), BSc Information Technology (Software Engineering), Eduvos.">
+  <title>Mbesa Lephoto | Research &amp; Reading Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-bar">
+        <span class="kicker">RESEARCH PORTFOLIO</span>
+        <span class="kicker-muted">MBESA LEPHOTO</span>
+      </div>
+      <div class="rule rule-accent"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="title-stack">
+          <h1 class="display-lead">Mbesa Lephoto</h1>
+          <p class="display-sub">Empirical AI Software Engineering, Calibration &amp; Machine Learning</p>
+        </div>
+
+        <div class="byline">
+          <div class="author-name">Thuto Mbesa Lephoto</div>
+          <div class="author-affil">BSc Information Technology (Software Engineering), Eduvos, Johannesburg, South Africa</div>
+          <div class="author-email"><a href="mailto:con-1522995-q3g8@vossie.net">con-1522995-q3g8@vossie.net</a></div>
+        </div>
+
+        <nav class="btn-row" aria-label="Primary links">
+          <a class="btn btn-wine" href="https://scholar.google.com/citations?user=VQpqvJ4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar &#8599;</a>
+          <a class="btn btn-outline" href="https://github.com/ilikeapplesandbananas" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+          <a class="btn btn-outline" href="#preprints">Authored Preprints (3)</a>
+          <a class="btn btn-outline" href="#reading-list">Reading List (52)</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="band" id="focus">
+      <div class="container">
+        <div class="rule rule-hairline"></div>
+        <div class="overview-grid">
+          <div class="overview-copy">
+            <div class="section-eyebrow">01 / RESEARCH FOCUS</div>
+            <h2>About This Hub</h2>
+            <p>
+              I study empirical evaluation of AI systems beyond single-number leaderboards: how coding agents fail and spend tokens under fixed scaffolds, how tabular models behave under covariate shift when predicted probabilities drive abstention and conformal sets, and when rolling retraining helps or hurts under real concept drift and label delay.
+            </p>
+            <p>
+              This page separates <strong>my authored preprints</strong> from the <strong>external papers I read and referenced</strong> while building them, so reviewers and collaborators can inspect both my work and its literature foundation clearly.
+            </p>
+          </div>
+          <aside class="study-card" aria-label="Profile snapshot">
+            <div class="study-card-head">PROFILE SNAPSHOT</div>
+            <div class="rule rule-hairline"></div>
+            <div class="kv-row"><span>Authored Preprints</span><strong>3 (2026)</strong></div>
+            <div class="rule rule-hairline"></div>
+            <div class="kv-row"><span>Referenced Papers</span><strong>52 unique works</strong></div>
+            <div class="rule rule-hairline"></div>
+            <div class="kv-row"><span>Core Areas</span><strong>AI SWE, Calibration, Drift</strong></div>
+            <div class="rule rule-hairline"></div>
+            <div class="kv-row"><span>Affiliation</span><strong>Eduvos, South Africa</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="preprints">
+      <div class="container">
+        <div class="rule rule-hairline"></div>
+        <div class="section-body">
+          <div class="section-eyebrow">02 / AUTHORED PREPRINTS</div>
+          <h2>Published Research</h2>
+          <div id="preprints-grid" class="preprint-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="reading-list">
+      <div class="container">
+        <div class="rule rule-hairline"></div>
+        <div class="section-body">
+          <div class="section-eyebrow">03 / READING LIST &amp; REFERENCED LITERATURE</div>
+          <div class="section-head">
+            <div>
+              <h2>External Papers Read &amp; Cited</h2>
+              <p class="section-sub">
+                These 52 peer-reviewed papers, preprints, and monographs are <strong>authored by other researchers</strong> and served as reference literature across my three preprints. They are listed here with reading notes rather than on my public Google Scholar author list.
+              </p>
+            </div>
+            <div id="paper-count" class="count-badge">Showing 52 of 52 papers</div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="filter-group" id="topic-filters" role="group" aria-label="Filter by topic"></div>
+            <div class="controls-right">
+              <div class="filter-group" id="cite-filters" role="group" aria-label="Filter by citing preprint">
+                <button type="button" class="chip active" data-cite="All">All</button>
+                <button type="button" class="chip" data-cite="Beyond Pass@1">Beyond Pass@1</button>
+                <button type="button" class="chip" data-cite="Beyond AUROC">Beyond AUROC</button>
+                <button type="button" class="chip" data-cite="When Retraining Hurts">When Retraining Hurts</button>
+              </div>
+              <input id="search-input" class="search-input" type="search" placeholder="Search title, author, venue, or note..." aria-label="Search reading list">
+            </div>
+          </div>
+
+          <div class="editorial-table-wrap">
+            <table class="data-table" id="reading-table">
+              <thead>
+                <tr>
+                  <th class="col-paper">Paper &amp; Reading Note</th>
+                  <th class="col-topic">Topic</th>
+                  <th class="col-cited">Referenced In</th>
+                  <th class="col-year num">Year</th>
+                </tr>
+              </thead>
+              <tbody id="reading-body"></tbody>
+            </table>
+          </div>
+          <p id="empty-state" class="empty-state is-hidden">No papers match the current filter and search query.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pub-footer">
+    <div class="container footer-bar">
+      <span>Mbesa Lephoto &middot; Eduvos, Johannesburg, South Africa</span>
+      <a href="https://scholar.google.com/citations?user=VQpqvJ4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar profile &#8599;</a>
+    </div>
+  </footer>
+</body>
+</html>
